@@ -393,9 +393,10 @@ def make_report(training, evaluation, rows, output, figures):
     report.paragraph("The adapted-weight checkpoint requires the pinned runs/hub base cache. "
                      "Recognizer(checkpoint, device).predict(photo) returns eight ranked dishes. Ask the user to confirm "
                      "the dish and enter serving grams before applying the separate per-100-g nutrition reference.")
-    report.paragraph("The working prototype includes preparation, training, evaluation, reports and "
-                     "CLI/Python inference. A graphical interface, serving-size workflow, nutrition "
-                     "integration and daily log are future work. The recognizer returns ranked dishes only.")
+    report.paragraph("The working prototype includes preparation, training, evaluation, reports, "
+                     "CLI/Python inference, and a Streamlit meal logger. The recognizer returns ranked "
+                     "dishes only. The application asks the user to confirm the dish, enter serving grams, "
+                     "scale the per-100-g nutrition reference, and save a temporary daily log.")
     report.section("Contribution Table: verified Git history")
     contribution_path = ROOT / "docs" / "contributions.json"
     if contribution_path.is_file():
@@ -426,8 +427,8 @@ def make_report(training, evaluation, rows, output, figures):
                              "clarification with the instructor; a new CLI commit does not erase a prior "
                              "policy issue.")
     else:
-        report.paragraph("Git contribution snapshot is unavailable. Run scripts/collect_contributions.py "
-                         "inside the repository before preparing a submission report.")
+        report.paragraph("A separate Git contribution snapshot is not stored in docs/. "
+                         "Authorship is recorded in Git history and in the integrated final report.")
     report.section("Reproduction and submission assets")
     report.paragraph("Submission checks identified a PNG-encoding dependency: preprocessing with Pillow "
                      "11.3.0 changes the compressed bytes of some files even though all 400 decoded RGB "
@@ -435,7 +436,7 @@ def make_report(training, evaluation, rows, output, figures):
                      "exactly. The submission requirements therefore pin Pillow 13.0.0; the original "
                      "training environment recorded above remains unchanged in the historical evidence.")
     report.paragraph("Install Python 3.12, the appropriate torch 2.9.0 CPU/CUDA wheel, and "
-                     "requirements.txt. Download the pinned pretrained base model using the README "
+                     "requirements/app.txt. Download the pinned pretrained base model using the README "
                      "command, restore runs/phase4/best.pt, and verify its SHA-256 above. "
                      "Run python -m models.infer CHECKPOINT PHOTO --device cpu for a new photo; "
                      "python -m models.report regenerates this report from saved predictions.")
@@ -472,8 +473,8 @@ def make_report(training, evaluation, rows, output, figures):
                          "verifier correctly rejects that numerical replay. Its tolerance has not been "
                          "relaxed; use the recorded GPU device for exact reproduction. CPU inference "
                          "remains operational. Original evaluation evidence and weights are unchanged.")
-    report.paragraph("The submission checklist records software checks and unresolved collaboration "
-                     "requirements separately from the measured experiment.")
+    report.paragraph("Application software checks are recorded in docs/deliverable3_validation.md. "
+                     "They are separate from the measured experiment recorded in evidence/.")
     report.section("References")
     report.link("Radford et al. (2021), Learning Transferable Visual Models From Natural Language Supervision",
                 "https://arxiv.org/abs/2103.00020")
@@ -487,13 +488,15 @@ def make_report(training, evaluation, rows, output, figures):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, default=EVIDENCE)
-    parser.add_argument("--output", type=Path, default=ROOT / "docs")
+    parser.add_argument("--output", type=Path, default=ROOT / "runs" / "report")
     parser.add_argument("--figures", type=Path, default=FIGURES)
     args = parser.parse_args()
     training, evaluation, rows = load_results(args.evidence)
     make_figures(args.evidence, rows, evaluation["metrics"], args.figures)
     make_report(training, evaluation, rows, args.output, args.figures)
-    print("Verified saved metrics; generated figures, results.md and model_report.tex. No inference repeated.")
+    print("Verified saved metrics; regenerated figures under figures/model/. "
+          f"Optional markdown/LaTeX written to {args.output} (gitignored). "
+          "No inference repeated.")
 
 
 if __name__ == "__main__":

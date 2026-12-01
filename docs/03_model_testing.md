@@ -2,7 +2,7 @@
 
 The model lifecycle is **train -> evaluate -> report**. The current `models/` package has nine Python files, including its package marker. Training and checkpoint verification both live in `train.py`; `clip_classifier.py` owns checkpoint saving/loading; `data.py` owns dataset checks and transforms; `config.py` owns settings and the three evidence-file helpers.
 
-This guide describes the current commands, what each stage reads/writes, and how to interpret the saved result. Read [the overview](01_high_level_explaination.md) for a presentation outline and [the implementation guide](02_model_implementation.md) for all nine file responsibilities.
+This guide describes the current commands, what each stage reads/writes, and how to interpret the saved result. Read [the overview](01_overview.md) for a presentation outline and [the implementation guide](02_model_implementation.md) for all nine file responsibilities.
 
 ## Start a new experiment
 
@@ -95,7 +95,7 @@ python -m models.report --evidence evidence/reproduction
 
 The report generator checks the CSV hash, model identity, test coverage, score/ranking consistency, and exact metric/subgroup reproduction. It needs the three evidence files, plus original error photos for their montage. It does not require the model weights or prepared training dataset.
 
-The command creates `docs/results.md`, `docs/model_report.tex`, and `figures/model/`. Generated report sources may be absent until the command is run. See the README for optional PDF compilation and custom output paths. Review new errors and write observations in `evaluation.json`; otherwise the report labels the visual review pending.
+The command writes figures under `figures/model/`. Optional markdown/LaTeX can go to `runs/report/` (gitignored). Generated report sources may be absent until the command is run. The committed viva document is `docs/MacroMate_Final_Report.pdf`. Review new errors and write observations in `evaluation.json`; otherwise the report labels the visual review pending.
 
 ## Run the saved model
 
@@ -109,9 +109,9 @@ For your reproduction, use `runs/reproduction/best.pt` instead. Replace the imag
 
 The returned JSON contains eight ranked dishes with IDs, names, logits, and softmax scores. The intended app asks the user to confirm or correct the dish before using a nutrition reference.
 
-## Software tests and limitations
+## Software checks and limitations
 
-Run `python -m unittest discover -s tests -v` for the current 19-test regression suite. These software checks cover serialization, metrics, failure handling, saved-result fidelity, artifact validation, repeat-evaluation protection, and the consolidated workflow. A dedicated command test checks that `--verify-only` never starts training. Evaluator integration tests use numerical synthetic inputs to exercise the output files without repeating real held-out-photo inference. They are distinct from recognition accuracy. Historical quality-check logs are retained under evaluation provenance and are distinct from newly executed checks. The saved-prediction fidelity test reconstructs the original JSON bytes from the CSV and compares them with the retained original SHA-256. It accounts for the original Windows CRLF line endings. Historical checks also verify that the evaluation-correction disclosure remains in provenance. These checks work without the removed archive.
+Run `python scripts/validate_app.py` for a real-model software check (ranking agreement and CPU latency on ten non-held-out photos). It does not measure held-out accuracy. Historical application-check notes live in `docs/deliverable3_validation.md`.
 
 The test set has only seven photos per dish. Sources have different dish mixtures and provider resolutions, so source/dish/size effects are confounded. External Pakistani meal performance is untested. Second human label review is pending, demographic data are unavailable, and scores are uncalibrated. The model does not reliably reject unfamiliar foods or support mixed plates.
 

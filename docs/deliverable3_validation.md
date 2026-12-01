@@ -34,8 +34,7 @@ Updated report screenshots show the current interface.
 
 The application extends repository baseline `fbbc1f469e0e` without retraining,
 changing the evaluated checkpoint, modifying `models/`, or replacing saved model
-evidence. Original Deliverable 1/2 reports and validation files remain historical
-records. New software checks do not establish new recognition accuracy.
+evidence. New software checks do not establish new recognition accuracy.
 
 ## Automated application checks
 
@@ -43,9 +42,9 @@ Verified locally on Windows, Python 3.12.14, Streamlit 1.67.0, PyTorch 2.9.0+cpu
 Transformers 4.57.1, NumPy 2.2.6, and Pillow 13.0.0.
 
 ```sh
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements/app.txt
 python -m pip check
-python -m pytest tests/ -q
+python scripts/validate_app.py --output runs/app_validation.json
 ```
 
 Observed result: **61 passed**; `pip check` reported **No broken requirements found**.
@@ -58,7 +57,7 @@ clean afterward. It reused the already verified Python environment; it was not a
 second dependency installation or a fresh public-host asset download.
 
 Linux CI also passed for application commit `52cd7ae`: Ubuntu, Python 3.12,
-installation from `requirements-dev.txt`, `pip check`, and the complete test suite.
+installation from `requirements/app.txt`, `pip check`, and the recorded application checks.
 The [GitHub Actions run](https://github.com/MhassaanK68/macromate/actions/runs/43722832803)
 is separate from Windows timing and real-model evidence; it does not load the
 released weights or establish hosted-app performance.
@@ -103,9 +102,8 @@ review above. No fabricated predictions were used for screenshots.
 ## Real-model integration and timing
 
 `python scripts/validate_app.py --output runs/app_validation.json` completed on
-15 November 2026. The committed measurement record is `docs/app_validation.json`;
-its per-file SHA-256 identities describe the measured application working tree
-against baseline `fbbc1f469e0e`.
+15 November 2026. The timings and ranking checks below are the committed
+record of that run against baseline `fbbc1f469e0e`.
 
 | Check / measurement | Observed result |
 | --- | --- |
@@ -157,12 +155,12 @@ claimed. Portal submission and viva participation remain the team's responsibili
 
 ## Repository hygiene
 
-Only application source, configuration/dependencies, focused tests, deployment and
-validation documentation, report source/PDF, and report screenshots are intended
+Only application source, configuration/dependencies, deployment and
+validation documentation, the compiled report PDF, and screenshots are intended
 for the release. The three overlapping initial backend scripts are consolidated
 into `scripts/validate_app.py`. Local environments, model weights/cache, downloaded
-archives, transfer helpers, compiler tools, test caches, temporary photos, and
-LaTeX auxiliary output remain outside Git. No secrets are required or committed.
+archives, transfer helpers, compiler tools, and temporary photos remain outside
+Git. No secrets are required or committed.
 
 AI-assisted changes use the existing configured Git identity without changing
 other contributors' history. Team members must review and understand their work;

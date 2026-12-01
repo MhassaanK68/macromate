@@ -2,7 +2,7 @@
 
 The current implementation groups related responsibilities into **nine Python files in `models/`**, including `__init__.py`. The main development workflow is **train -> evaluate -> report**. New-photo inference runs separately.
 
-Read [the overview](01_high_level_explaination.md) first for the project story, and [the training/testing guide](03_model_testing.md) for a complete experiment sequence. All shell commands assume the repository root and the environment described in [the README](../README.md).
+Read [the overview](01_overview.md) first for the project story, and [the training/testing guide](03_model_testing.md) for a complete experiment sequence. All shell commands assume the repository root and the environment described in [the README](../README.md).
 
 ## File responsibilities
 
@@ -86,7 +86,7 @@ Inference imports shared configuration, data transforms, and classifier/checkpoi
 
 [report.py](../models/report.py) reads the three evidence files, checks their identities and prediction integrity, and recomputes metrics/subgroups exactly. It does not load model weights or run inference. The original error photos are needed for their montage.
 
-It writes `docs/results.md`, `docs/model_report.tex`, and learning curves, confusion counts, ROC curves, and all-error figures under `figures/model/`. `--output` and `--figures` select other destinations. Missing visual error observations are labeled pending.
+It writes learning curves, confusion counts, ROC curves, and all-error figures under `figures/model/`. Optional markdown/LaTeX can go to `runs/report/` (gitignored). `--output` and `--figures` select other destinations. Missing visual error observations are labeled pending. The committed viva document is `docs/MacroMate_Final_Report.pdf`.
 
 The report generator owns the implementation explanation in generated reports, so rebuilding them retains the current nine-file layout.
 

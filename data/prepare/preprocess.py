@@ -8,7 +8,7 @@
 * Nutrition stays in consistent per-100-g units.  It is deliberately NOT scaled:
   the calculation is value_per_100g * grams / 100, so scaling would add nothing.
 
-Run after clean_data.py:  python "data scripts/preprocess.py"
+Run after clean_data.py:  python data/prepare/preprocess.py
 """
 
 import os

@@ -15,7 +15,7 @@ Writes to data/processed/:
     nutrition_clean.csv       validated nutrition table with label IDs
     cleaning_summary.json     machine-readable counts (identical on every run)
 
-Run from the repository root:  python "data scripts/clean_data.py"
+Run from the repository root:  python data/prepare/clean_data.py
 """
 
 import math

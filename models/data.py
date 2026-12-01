@@ -80,7 +80,7 @@ def image_tensor(path, prepared=True):
             if image.format != "PNG" or image.mode != "RGB" or image.size != (SIZE, SIZE):
                 raise ValueError("Prepared input must be an RGB 224x224 PNG")
         else:
-            # Match data scripts/preprocess.py exactly, including rounding.
+            # Match data/prepare/preprocess.py exactly, including rounding.
             image = ImageOps.exif_transpose(image).convert("RGB")
             width, height = image.size
             scale = SIZE / min(width, height)

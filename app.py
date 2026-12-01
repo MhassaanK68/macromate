@@ -5,6 +5,10 @@ import logging
 import os
 from datetime import date
 
+from app_core import configure_streamlit
+
+configure_streamlit()
+
 import streamlit as st
 from PIL import Image, ImageOps
 

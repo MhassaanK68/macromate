@@ -14,8 +14,9 @@ This guide explains the current nine-file model package. Continue with [the impl
 6. Reconstruct the saved checkpoint and verify its predictions.
 7. Measure it on held-out test images and save the results.
 8. Load the checkpoint to suggest dishes for a new photo.
+9. Confirm the dish and serving grams in the Streamlit app, then save the nutrition estimate to a temporary daily log.
 
-The model output is a dish ranking. The intended app asks the user to confirm the dish and enter grams, then scales a separate nutrition reference. It does not calculate grams or nutrition directly from pixels. The user interface, serving-size workflow, nutrition integration, and daily log remain future work.
+The model output is a dish ranking. The Streamlit app asks the user to confirm the dish and enter grams, then scales a separate nutrition reference. It does not calculate grams or nutrition directly from pixels. Logs belong to one browser session; export CSV to keep them.
 
 ## What CLIP does
 
@@ -66,9 +67,9 @@ The split is seeded, stratified, and group-aware. Related versions of a source p
 - `predictions.csv`: every held-out test prediction, scores, rankings, and attribution.
 - `evaluation.json`: evaluation protocol/status, metrics, confusion matrix, subgroups, error reviews, and model details.
 
-**`data/` contains source images and manifests.** Prepared images, splits, and source-audit summaries are generated under `data/processed/`. Nutrition references are separate from recognition.
+**`data/` contains source images and manifests.** Preparation scripts live in `data/prepare/`. Prepared images, splits, and source-audit summaries are generated under `data/processed/`. Nutrition references are separate from recognition.
 
-**`docs/` contains guides and generated reports.** The consolidated evidence records retain historical source identities, pilot selection, and the evaluation correction under provenance.
+**`docs/` contains guides and the compiled final report PDF.** `python -m models.report` regenerates `figures/model/`; optional markdown/LaTeX goes to `runs/report/` and is not committed. The consolidated evidence records retain historical source identities, pilot selection, and the evaluation correction under provenance.
 
 ## The commands to present
 

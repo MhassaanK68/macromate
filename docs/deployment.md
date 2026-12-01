@@ -56,7 +56,7 @@ Deploy the existing GitHub repository, not a separately uploaded copy:
 | Branch | The branch containing the verified Deliverable 3 commit |
 | Main file | `app.py` |
 | Python | `3.12` (Advanced settings) |
-| Dependency entry point | Root `requirements.txt` |
+| Dependency entry point | `requirements/app.txt` |
 | Secrets | None needed for public model downloads |
 
 Open [Community Cloud](https://share.streamlit.io/), select **Create app**, then
@@ -79,14 +79,12 @@ Run from the repository root with Python 3.12:
 ```sh
 python -m venv .venv
 # Activate .venv using your platform's normal command.
-python -m pip install -r requirements.txt
+python -m pip install -r requirements/app.txt
 python scripts/prepare_app_assets.py
 python -m streamlit run app.py
 ```
 
-For automated checks, install `requirements-dev.txt` instead and run
-`python -m pytest tests/ -q`. Browser UI simulation uses Streamlit AppTest and
-test doubles for the recognizer; real-model verification is separate:
+Real-model verification:
 
 ```sh
 python scripts/validate_app.py --output runs/app_validation.json
@@ -128,18 +126,6 @@ The log is temporary; refresh, connection loss, hibernation, or restart can end 
 session. Date selection is explicit, because the host's timezone may differ from
 the user's. Uploaded photos are not written to disk, exported, or used for training.
 
-## Report build
-
-From the root with a TeX installation:
-
-```sh
-pdflatex -interaction=nonstopmode -halt-on-error -jobname=MacroMate_Final_Report -output-directory output/pdf docs/final_report.tex
-pdflatex -interaction=nonstopmode -halt-on-error -jobname=MacroMate_Final_Report -output-directory output/pdf docs/final_report.tex
-```
-
-The report uses an embedded bibliography, so no BibTeX step is needed. The portable
-alternative is `tectonic -o output/pdf docs/final_report.tex`; rename its
-`final_report.pdf` output to `MacroMate_Final_Report.pdf`. Keep the editable source
-and that final PDF; auxiliary build products and tools remain outside Git.
+The compiled report is [docs/MacroMate_Final_Report.pdf](MacroMate_Final_Report.pdf).
 
 Official host instructions: [deploy an app](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).

@@ -1,16 +1,11 @@
 .git/
-.github/
 .venv/
 .vercel/
 __pycache__/
-.pytest_cache/
-.streamlit/secrets.toml
 .env
-tests/
 docs/
 evidence/
 figures/
-output/
 runs/
 data/raw/
 data/processed/

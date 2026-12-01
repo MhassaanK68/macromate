@@ -1,18 +1,18 @@
 """Exploratory data analysis charts for the Deliverable 1 report.
 
 Uses only real data.  Each chart is skipped (with a message) if its inputs do
-not exist yet, so nothing is ever fabricated.  Output goes to figures/.
+not exist yet, so nothing is ever fabricated.  Output goes to figures/eda/.
 
-    figures/raw_class_counts.png      raw vs clean images per dish
-    figures/missing_data.png          missing values per metadata column
-    figures/sample_images.png         example photos per dish
-    figures/image_size_distribution.png  width/height, aspect ratio, file size
-    figures/class_by_source.png       which source supplied each dish
-    figures/feature_correlation.png   correlations of image-level features
-    figures/split_distribution.png    train/val/test counts per dish
-    figures/nutrition_macros.png      reference nutrition per 100 g
+    figures/eda/raw_class_counts.png      raw vs clean images per dish
+    figures/eda/missing_data.png          missing values per metadata column
+    figures/eda/sample_images.png         example photos per dish
+    figures/eda/image_size_distribution.png  width/height, aspect ratio, file size
+    figures/eda/class_by_source.png       which source supplied each dish
+    figures/eda/feature_correlation.png   correlations of image-level features
+    figures/eda/split_distribution.png    train/val/test counts per dish
+    figures/eda/nutrition_macros.png      reference nutrition per 100 g
 
-Run after clean_data.py and split_data.py:  python "data scripts/eda.py"
+Run after clean_data.py and split_data.py:  python data/prepare/eda.py
 """
 
 import os
@@ -37,10 +37,10 @@ SHORT = {l: l.replace("chicken ", "ch. ") for l in LABELS}
 
 
 def save(fig, name: str) -> None:
-    FIGURES.mkdir(exist_ok=True)
+    FIGURES.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIGURES / name)
     plt.close(fig)
-    print(f"Wrote figures/{name}")
+    print(f"Wrote figures/eda/{name}")
 
 
 def maybe(path, required):

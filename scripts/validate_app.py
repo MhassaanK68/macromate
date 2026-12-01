@@ -63,7 +63,8 @@ def main():
         "working_tree": "See associated validation notes for uncommitted application changes",
         "application_sha256": {name: digest(ROOT / name) for name in (
             "app.py", "app_core/inference.py", "app_core/nutrition.py", "app_core/meal_log.py",
-            "app_core/workflow.py", "scripts/prepare_app_assets.py", "requirements.txt", "requirements-model.txt")},
+            "app_core/workflow.py", "scripts/prepare_app_assets.py",
+            "requirements/app.txt", "requirements/model.txt")},
         "platform": platform.platform(), "python": platform.python_version(),
         "processor": platform.processor(), "device": "cpu", "checkpoint_sha256": digest(CHECKPOINT),
         "cold_model_load_seconds": cold_seconds,

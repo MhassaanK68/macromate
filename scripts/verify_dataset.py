@@ -17,7 +17,7 @@ def verify_dataset():
     records, labels = load_records()
     if labels != training["labels"] or data_lineage(records) != training["lineage"]:
         raise ValueError("Regenerated training/validation data differ from the recorded experiment. "
-                         "Use requirements.txt, including Pillow 13.0.0, then rerun data preparation.")
+                         "Use requirements/app.txt, including Pillow 13.0.0, then rerun data preparation.")
     expected = evaluation["protocol"]["test_pixels_sha256"]
     actual = {r["image_id"]: sha256(r["path"]) for r in records if r["split"] == "test"}
     if actual != expected:

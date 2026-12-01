@@ -1,4 +1,4 @@
-"""Shared constants and helpers for the Macromate Phase 2 data scripts.
+"""Shared constants and helpers for the Macromate data/prepare scripts.
 
 Every script imports the dish list, paths and CLIP constants from here so that
 they cannot drift apart.  Change LABELS here if the final dish list changes
@@ -11,13 +11,13 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 RAW = DATA / "raw"
 IMAGES = DATA / "images"          # Section 3 package stores images here
 RAW_DIRS = [RAW, IMAGES]          # images may live in either folder
 PROCESSED = DATA / "processed"
-FIGURES = ROOT / "figures"
+FIGURES = ROOT / "figures" / "eda"
 GENERATED_FIGURES = [
     "raw_class_counts.png", "missing_data.png", "sample_images.png",
     "image_size_distribution.png", "class_by_source.png",

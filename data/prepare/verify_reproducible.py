@@ -4,7 +4,7 @@ Runs source audit -> cleaning -> preprocessing -> split -> EDA twice and compare
 SHA-256 hashes of all expected CSV, JSON, preprocessed PNG and chart outputs.
 Writes data/processed/reproducibility_check.json.
 
-    python "data scripts/verify_reproducible.py"
+    python data/prepare/verify_reproducible.py
 """
 
 import hashlib
@@ -29,7 +29,7 @@ def run_all() -> dict[str, str]:
         subprocess.run([sys.executable, os.path.join(HERE, step)], cwd=ROOT, check=True,
                        stdout=subprocess.DEVNULL)
     paths = {f"data/processed/{name}": PROCESSED / name for name in OUTPUTS}
-    paths.update({f"figures/{name}": FIGURES / name for name in GENERATED_FIGURES})
+    paths.update({f"figures/eda/{name}": FIGURES / name for name in GENERATED_FIGURES})
     with (DATA / "sources.csv").open(newline="", encoding="utf-8-sig") as handle:
         source_ids = {row["source_id"] for row in csv.DictReader(handle)}
     audit_paths = {PROCESSED / "source_audits" / f"{sid}_summary.json" for sid in source_ids}

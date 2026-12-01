@@ -6,8 +6,8 @@
   "functions": {
     "server.py": {
       "maxDuration": 300,
-      "includeFiles": "{app.py,app_core/**,assets/**,.streamlit/config.toml,data/nutrition.csv,models/**,scripts/prepare_app_assets.py,runs/phase4/best.pt,runs/app_assets.json,runs/hub/**}",
-      "excludeFiles": "{tests/**,docs/**,evidence/**,figures/**,output/**,.github/**,**/__pycache__/**,**/*.pyc}"
+      "includeFiles": "{app.py,app_core/**,assets/**,data/nutrition.csv,models/**,scripts/prepare_app_assets.py,runs/phase4/best.pt,runs/app_assets.json,runs/hub/**}",
+      "excludeFiles": "{docs/**,evidence/**,figures/**,**/__pycache__/**,**/*.pyc}"
     }
   }
 }

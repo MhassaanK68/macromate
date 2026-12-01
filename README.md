@@ -32,13 +32,13 @@ From the project root with Python 3.12:
 ```sh
 python -m venv .venv
 # Activate .venv with your platform's usual command.
-python -m pip install -r requirements.txt
+python -m pip install -r requirements/app.txt
 python scripts/prepare_app_assets.py
 python -m streamlit run app.py
 ```
 
 On Windows, activation is optional: use `.venv\Scripts\python.exe` for these
-commands. The root requirements include the UI and the existing pinned model
+commands. `requirements/app.txt` installs the UI and the pinned model
 dependencies, with the official CPU wheel index available for hosting. Existing
 matching CUDA installations can still use the model CLI.
 
@@ -49,21 +49,16 @@ several minutes. Errors are shown without exposing internal stack traces.
 
 - [Deployment and recovery](docs/deployment.md)
 - [Deliverable 3 validation and release status](docs/deliverable3_validation.md)
-- [Final report source](docs/final_report.tex)
-- [Final compiled report](output/pdf/MacroMate_Final_Report.pdf)
+- [Final compiled report](docs/MacroMate_Final_Report.pdf)
 
 ### Application checks
 
 ```sh
-python -m pip install -r requirements-dev.txt
-python -m pytest tests/ -q
 python scripts/validate_app.py --output runs/app_validation.json
 ```
 
-Unit and Streamlit widget tests use test-only model substitutes where appropriate;
-the separate validation command checks real CPU inference, CLI/adapter ranking
-agreement, and latency on ten non-held-out photos. These are software checks,
-not new accuracy measurements. GitHub Actions runs the automated application tests.
+This checks real CPU inference, CLI/adapter ranking agreement, and latency on
+ten non-held-out photos. These are software checks, not new accuracy measurements.
 
 Uploads accept actual JPEG/PNG content up to 10 MB (4 MB through the Vercel
 entry point) and 25 million pixels.
@@ -72,18 +67,14 @@ non-food photos may still receive one of the eight labels. Select **My dish isnâ
 listed** for an unfamiliar dish. New photos and changed inputs
 invalidate old results, and a calculated meal can be added only once.
 
-## Deliverable 2 submission assets
+## Reports and model weights
 
-- [Phase 3-4 report (PDF)](output/pdf/Deliverable_2_Report.pdf) and [LaTeX source](docs/model_report.tex).
-- [Submission checklist and remaining requirements](docs/submission_checklist.md).
-- [Git contribution evidence](docs/contributions.json).
+- [Final compiled report](docs/MacroMate_Final_Report.pdf).
 - [Download evaluated model weights (54 MB ZIP)](https://github.com/MhassaanK68/macromate/releases/download/deliverable-2-weights/macromate-deliverable2-weights.zip) and [SHA-256 checksums](https://github.com/MhassaanK68/macromate/releases/download/deliverable-2-weights/SHA256SUMS.txt). Both downloads were verified without authentication. Extract the ZIP at the repository root; download the separate pinned base-model cache using step 3 below.
 
 The model implementation is in models/. Run commands using python -m models.<command>.
-
-The Deliverable 2 checklist and contribution snapshot are historical records.
-Current application verification is recorded separately in the Deliverable 3
-validation notes; authorship must follow the actual commits and team review.
+Current application verification is recorded in the Deliverable 3 validation notes;
+authorship must follow the actual commits and team review.
 
 ## Contents
 
@@ -154,21 +145,21 @@ For a CPU laptop on Windows/Linux:
 ```sh
 python -m pip install --upgrade pip
 python -m pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r requirements.txt
+python -m pip install -r requirements/app.txt
 ```
 
 For macOS, install `torch==2.9.0` from the default package index instead:
 
 ```sh
 python -m pip install torch==2.9.0
-python -m pip install -r requirements.txt
+python -m pip install -r requirements/app.txt
 ```
 
 For a supported NVIDIA GPU on Windows/Linux, use the tested CUDA wheel index instead of the CPU index:
 
 ```sh
 python -m pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cu128
-python -m pip install -r requirements.txt
+python -m pip install -r requirements/app.txt
 ```
 
 Check the environment:
@@ -180,7 +171,7 @@ python -m pip check
 
 The recorded experiment used Windows 11, Python 3.12.14, PyTorch 2.9.0+cu128, and an RTX 3050 Laptop GPU with 4 GB VRAM. CPU execution is supported; Linux/macOS were not used for the recorded run. The commands below use `--device cpu`; substitute `--device cuda` where available.
 
-`requirements.txt` installs the complete model and data environment through `requirements-model.txt`. Pillow 13.0.0 reproduces the original prepared PNG bytes; the historical training run used Pillow 11.3.0. All 400 decoded RGB arrays were checked to be identical between those versions.
+`requirements/app.txt` installs the complete model and data environment through `requirements/model.txt`. Pillow 13.0.0 reproduces the original prepared PNG bytes; the historical training run used Pillow 11.3.0. All 400 decoded RGB arrays were checked to be identical between those versions.
 
 ### 3. Download the pinned base model once
 
@@ -192,7 +183,7 @@ The recognizer loads only this local revision. Keep the complete `runs/hub/` cac
 
 ### 4. Choose inference or training
 
-**Use the existing model:** download the evaluated weights linked under submission assets and extract the ZIP at the repository root, then follow [Run the final model](#run-the-final-model). Fine-tuned weights and the base cache are excluded from Git; cloning does not supply them. Keep the separate pinned base-model cache as well.
+**Use the existing model:** download the evaluated weights linked under [Reports and model weights](#reports-and-model-weights) and extract the ZIP at the repository root, then follow [Run the final model](#run-the-final-model). Fine-tuned weights and the base cache are excluded from Git; cloning does not supply them. Keep the separate pinned base-model cache as well.
 
 **Train your own model:** prepare the included data and follow the next section. Use a fresh run and evidence directory so the existing results remain available.
 
@@ -201,11 +192,11 @@ The recognizer loads only this local revision. Keep the complete `runs/hub/` cac
 The repository includes 400 source images and their manifests. Generate the prepared images and split locally:
 
 ```sh
-python "data scripts/audit_sources.py"
-python "data scripts/clean_data.py"
-python "data scripts/preprocess.py"
-python "data scripts/split_data.py"
-python "data scripts/eda.py"
+python data/prepare/audit_sources.py
+python data/prepare/clean_data.py
+python data/prepare/preprocess.py
+python data/prepare/split_data.py
+python data/prepare/eda.py
 ```
 
 The scripts check source hashes, clean records, flag duplicates/outliers, create RGB 224 x 224 PNGs, assign class IDs, create a seeded split, and generate EDA figures. Source audit summaries are generated under `data/processed/source_audits/`, separate from model evidence. Near-duplicates require review; outlier flags do not automatically remove images. Record approved removals in `data/review_decisions.csv` before regenerating data.
@@ -278,27 +269,22 @@ For a new experiment:
 python -m models.report --evidence evidence/reproduction
 ```
 
-The report checks prediction hashes, label/ranking consistency, and exact metric reproduction from the CSV. It generates `docs/results.md`, `docs/model_report.tex`, and figures under `figures/model/`, without training or test inference. It can read the three evidence files without the model weights or prepared dataset; the error montage needs the original error photos.
+The report checks prediction hashes, label/ranking consistency, and exact metric reproduction from the CSV. It regenerates figures under `figures/model/` without training or test inference. Optional markdown/LaTeX can be written to `runs/report/` (gitignored). It can read the three evidence files without the model weights or prepared dataset; the error montage needs the original error photos.
 
 Review misclassified photos and add observations to `error_reviews` in `evaluation.json`. The report explicitly marks missing observations as pending. Keep source labels unchanged unless a separately documented data review justifies a new experiment.
 
-Report and figure destinations can be changed with `--output` and `--figures`; defaults are shared and replace generated outputs. Optional PDF compilation requires a TeX distribution with `pdflatex` on `PATH`. Create `output/pdf/` and run twice from the repository root:
-
-```sh
-pdflatex -interaction=nonstopmode -halt-on-error -jobname=Deliverable_2_Report -output-directory output/pdf docs/model_report.tex
-pdflatex -interaction=nonstopmode -halt-on-error -jobname=Deliverable_2_Report -output-directory output/pdf docs/model_report.tex
-```
+The committed viva document is [docs/MacroMate_Final_Report.pdf](docs/MacroMate_Final_Report.pdf). Figure destinations can be changed with `--figures`.
 
 ### Software checks
 
 ```sh
-python "data scripts/verify_reproducible.py"
+python data/prepare/verify_reproducible.py
 python scripts/verify_dataset.py
 ```
 
 The data reproducibility command reruns the five data steps twice and compares generated CSV, JSON, PNG, and source-audit hashes. It regenerates data outputs intentionally. The dataset verifier checks the regenerated manifests and all 400 prepared images against the recorded experiment.
 
-[Recorded Deliverable 2 software validation](docs/validation_results.json) documents the 22 historical regression checks, GPU training/checkpoint verification, and CPU inference checks. The current `tests/` directory covers the new application backend, state behavior, and Streamlit UI interactions; see the separate Deliverable 3 validation notes.
+See the [Deliverable 3 validation notes](docs/deliverable3_validation.md) for recorded application checks.
 
 ## Run the final model
 
@@ -349,30 +335,24 @@ The two errors were nihari predicted as chicken karahi, and haleem predicted as 
 ## Files and code
 
 ```text
-models/
-  __init__.py        Python package marker
-  config.py          Settings and reading/writing the three evidence files
-  data.py            Dataset validation, transforms, and loaders
-  clip_classifier.py CLIP architecture and checkpoint saving/loading
-  train.py           Training, epoch selection, and checkpoint verification
-  evaluate.py        Held-out evaluation
-  metrics.py         Classification and ROC calculations
-  report.py          Reports and figures from saved predictions
-  infer.py           CLI and Recognizer API
-app.py               Streamlit application entry point
-app_core/             Upload/inference adapter, nutrition, log, session workflow
-assets/               SVG brand mark and responsive interface stylesheet
-tests/                Backend, workflow, and Streamlit widget checks
-evidence/
-  training.json
-  predictions.csv
-  evaluation.json
-data/                Source images, manifests, nutrition, generated processed data
-data scripts/        Audit, cleaning, preprocessing, split, EDA, reproducibility
-docs/                Guides and generated reports
-figures/             EDA and model-result figures
+app.py               Streamlit entry point
+server.py            Vercel / ASGI entry point
+app_core/            UI, nutrition, meal log, session workflow
+assets/              Logo, stylesheet, home photo
+models/              Train, evaluate, infer, and figure generation
+data/
+  images/            400 source photos
+  *.csv              Metadata, sources, nutrition, review decisions
+  prepare/           Audit, cleaning, preprocessing, split, EDA
+evidence/            training.json, predictions.csv, evaluation.json
+figures/
+  eda/               Exploratory charts
+  model/             Architecture, curves, confusion, errors
+  app/               Interface screenshots
+scripts/             Asset setup, app validation, dataset verification
+requirements/        App and model dependency pins
+docs/                Guides and the compiled final report PDF
 runs/                Local checkpoints and pretrained cache (ignored by Git)
-scripts/             Asset setup, app validation, contribution audit, dataset tools
 ```
 
 The model package contains nine Python files, including its package marker. Dataset checks are grouped with data loading, evidence helpers with configuration, checkpoint handling with the classifier, and verification with training. The old phase-specific orchestrator, pilot runner, duplicate verifier, and duplicate report exporter have been removed. Historical experiment details remain in the consolidated provenance records.
@@ -385,7 +365,7 @@ The model package contains nine Python files, including its package marker. Data
 - **Missing `best.pt`:** obtain the evaluated weights or train a new model. Installing dependencies does not create fine-tuned weights.
 - **Missing prepared manifests:** run data preparation before training or verification.
 - **Existing experiment/evaluation:** choose fresh directories for new work; use saved predictions for reports.
-- **Data/checkpoint mismatch:** install requirements.txt (including Pillow 13.0.0), regenerate data, then run python scripts/verify_dataset.py. PNG compression bytes can differ under Pillow 11.3.0 even with identical decoded RGB arrays. Check labels, images, preprocessing and source revision; retain the original agreement checks.
+- **Data/checkpoint mismatch:** install requirements/app.txt (including Pillow 13.0.0), regenerate data, then run python scripts/verify_dataset.py. PNG compression bytes can differ under Pillow 11.3.0 even with identical decoded RGB arrays. Check labels, images, preprocessing and source revision; retain the original agreement checks.
 - **`No module named models`:** run `python -m models.<command>` from the repository root.
 
 ## Data and limitations
@@ -402,4 +382,4 @@ Nutrition is separate: `data/nutrition.csv` supplies per-100-g references, and `
 - **Mohid Israr (24L-2510):** image acquisition, source records, dish definitions, and labels for Deliverable 1.
 - **Adnan Zaka (24i-2537):** data cleaning, nutrition references, and exploratory charts for Deliverable 1.
 
-Read the [project overview](docs/01_high_level_explaination.md), [model implementation guide](docs/02_model_implementation.md), and [training/testing guide](docs/03_model_testing.md). The earlier [Deliverable 1 report](Deliverable%201%20Report.pdf) remains available.
+Read the [project overview](docs/01_overview.md), [model implementation guide](docs/02_model_implementation.md), and [training/testing guide](docs/03_model_testing.md).

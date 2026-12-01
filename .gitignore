@@ -4,8 +4,6 @@
 runs/
 __pycache__/
 *.py[cod]
-.pytest_cache/
-.streamlit/secrets.toml
 .env
 
 # Raw data and generated data
@@ -15,25 +13,6 @@ data/processed/
 *.pth
 *.safetensors
 
-# LaTeX build output (retain report/main.pdf when it is ready)
-report/*.aux
-report/*.log
-report/*.out
-report/*.toc
-report/*.synctex.gz
-output/pdf/*.aux
-output/pdf/*.log
-output/pdf/*.out
-output/pdf/*.toc
-output/pdf/*.bbl
-output/pdf/*.blg
-output/pdf/*.xdv
-output/pdf/*.synctex.gz
-
-# Temporary files and system files
-tmp/
-output/weights/
-output/submission/
+# System files
 .DS_Store
 Thumbs.db
-

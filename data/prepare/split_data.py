@@ -8,7 +8,7 @@
   share a value in the optional `group_id` column of data/metadata.csv.
 * The test split is reserved for evaluating the selected fine-tuned model.
 
-Run after clean_data.py:  python "data scripts/split_data.py"
+Run after clean_data.py:  python data/prepare/split_data.py
 """
 
 import os
